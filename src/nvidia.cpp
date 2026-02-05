@@ -100,10 +100,10 @@ void NVIDIA::get_instant_metrics_nvml(struct gpu_metrics *metrics) {
         }
 
         if (params->enabled[OVERLAY_PARAM_ENABLED_gpu_mem_temp] || (logger && logger->is_active())) {
-            if (nvml.nvmlDeviceGetFieldValues) {
+            if (nvml->nvmlDeviceGetFieldValues) {
                 nvmlFieldValue_t mem_field{};
                 mem_field.fieldId = NVML_FI_DEV_MEMORY_TEMP;
-                nvml.nvmlDeviceGetFieldValues(device, 1, &mem_field);
+                nvml->nvmlDeviceGetFieldValues(device, 1, &mem_field);
                 if (mem_field.nvmlReturn == NVML_SUCCESS) {
                     switch (mem_field.valueType) {
                         case NVML_VALUE_TYPE_DOUBLE:
